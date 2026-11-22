@@ -84,12 +84,22 @@ func parseConditionExpression(expression string) *ConditionTreeNode {
 	return &ConditionTreeNode{Type: Operand, Value: expression}
 }
 
+// Codes whose legacy element is the same requirement, so the persisted element
+// ID and the game's localized label are kept (matching the stable mapping).
+// Not every code qualifies: the legacy lookup maps Pz and Po to unrelated elements.
+var legacyConditionCodes = map[string]bool{
+	"pk": true, // set bonus count, element "Set bonus"
+	"PK": true, // kamas
+	"Pa": true, // alignment level
+}
+
 func mapConditionAtomUnity(expression string, langs *map[string]LangDictUnity, data *JSONGameDataUnity) MappedMultilangCondition {
 	if mapped, ok := interpretCondition(expression, langs, data); ok {
-		if (mapped.Element == "PL" || mapped.Element == "PZ" || strings.HasPrefix(mapped.Element, "C") || strings.HasPrefix(mapped.Element, "c")) && PersistedElements.Entries != nil {
+		legacyLabel := strings.HasPrefix(mapped.Element, "C") || legacyConditionCodes[mapped.Element]
+		if (legacyLabel || mapped.Element == "PL" || mapped.Element == "PZ" || strings.HasPrefix(mapped.Element, "c")) && PersistedElements.Entries != nil {
 			if ok, previous := atomicConditionUnity(expression, langs, data); ok {
 				mapped.ElementId = previous.ElementId
-				if strings.HasPrefix(mapped.Element, "C") {
+				if legacyLabel {
 					mapped.Templated = previous.Templated
 				}
 			}

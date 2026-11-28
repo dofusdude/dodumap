@@ -413,7 +413,9 @@ func ParseEffectsUnity(data *JSONGameDataUnity, allEffects [][]*JSONGameItemPoss
 					effectName = strings.ReplaceAll(effectName, "{~ps}{~zs}", "") // german has error in template
 				}
 
-				if effectName == "#1" { // is spell description from dicenum 1
+				// Spell description taken from dicenum 1. Since 3.8.5 only French keeps
+				// the bare "#1"; the other languages mark it untranslated as "[!] #1".
+				if effectName == "#1" || effectName == "[!] #1" {
 					effectName = "-special spell-"
 					mappedEffect.Min = 0
 					mappedEffect.Max = 0

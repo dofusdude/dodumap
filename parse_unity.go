@@ -19,7 +19,7 @@ func ParseRawDataPartUnityMulti[T HasId, A any](fileSource string, dir string, s
 	}
 	fileStr := CleanJSON(string(file))
 
-	pattern := `"rid": (-?\d+)`
+	pattern := `"rid":\s*(-?\d+)`
 	re, err := regexp.Compile(pattern)
 	if err != nil {
 		log.Fatal("Error compiling regex:", err)
@@ -101,7 +101,7 @@ func ParseRawDataPartUnity[T HasId](fileSource string, result chan map[int]T, di
 	}
 	fileStr := CleanJSON(string(file))
 
-	pattern := `"rid": (-?\d+)`
+	pattern := `"rid":\s*(-?\d+)`
 	re, err := regexp.Compile(pattern)
 	if err != nil {
 		log.Fatal("Error compiling regex:", err)

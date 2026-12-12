@@ -205,7 +205,7 @@ func ConditionWithOperatorUnity(input string, operator string, langs *map[string
 	return !slices.Contains(buggyConditions, out.ElementId)
 }
 
-func NumSpellFormatterUnity(input string, lang string, gameData *JSONGameDataUnity, langs *map[string]LangDictUnity, diceNum *int, diceSide *int, value *int, effectNameId int, numIsSpell bool, useDice bool, frNumSigned *int, frSideSigned *int) (string, int) {
+func NumSpellFormatterUnity(input string, lang string, gameData *JSONGameDataUnity, langs *map[string]LangDictUnity, diceNum *int, diceSide *int, value *int, effectNameId int, numIsSpell bool, numIsCharacteristic bool, useDice bool, frNumSigned *int, frSideSigned *int) (string, int) {
 	diceNumIsSpellId := *diceNum > 8000 || numIsSpell
 	diceSideIsSpellId := *diceSide > 8000
 	valueIsSpellId := *value > 8000
@@ -261,7 +261,14 @@ func NumSpellFormatterUnity(input string, lang string, gameData *JSONGameDataUni
 	num1Entries := num1Regex.FindAllStringSubmatch(input, -1)
 	for _, extracted := range num1Entries {
 		var diceNumStr string
-		if diceNumIsSpellId {
+		if numIsCharacteristic {
+			diceNumStr = fmt.Sprint(*diceNum)
+			if characteristic, ok := gameData.characteristics[*diceNum]; ok {
+				if name, ok := (*langs)[lang].Texts[characteristic.NameId]; ok && name != "" {
+					diceNumStr = name
+				}
+			}
+		} else if diceNumIsSpellId {
 			diceNumStr = (*langs)[lang].Texts[gameData.spells[*diceNum].NameId]
 		} else {
 			diceNumStr = fmt.Sprint(*diceNum)

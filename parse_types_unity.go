@@ -23,6 +23,7 @@ type MappedMultilangItemUnity struct {
 	IconId                 int                             `json:"iconId"`
 	ParentSet              MappedMultilangSetReverseLink   `json:"parentSet"`
 	HasParentSet           bool                            `json:"hasParentSet"`
+	Enhanceable            bool                            `json:"enhanceable"` // can be modified by smithmagic (ItemFlags.Enhanceable)
 }
 
 type MappedMultilangNPCAlmanaxUnity struct {
@@ -129,6 +130,7 @@ type JSONGameItemUnityRaw struct {
 	Range                  int                        `json:"range"`
 	MinRange               int                        `json:"minRange"`
 	CriticalHitProbability int                        `json:"criticalHitProbability"`
+	Flags                  int                        `json:"m_flags"` // client ItemFlags bitfield
 }
 
 func (i JSONGameItemUnityRaw) GetID() int {
@@ -156,6 +158,7 @@ type JSONGameItemUnity struct {
 	Range                  int                                `json:"range"`
 	MinRange               int                                `json:"minRange"`
 	CriticalHitProbability int                                `json:"criticalHitProbability"`
+	Flags                  int                                `json:"m_flags"` // client ItemFlags bitfield
 }
 
 func (i *JSONGameItemUnityRaw) Merge(other []*JSONGameItemPossibleEffectUnity) JSONGameItemUnity {
@@ -179,6 +182,7 @@ func (i *JSONGameItemUnityRaw) Merge(other []*JSONGameItemPossibleEffectUnity) J
 		MaxCastPerTurn:         i.MaxCastPerTurn,
 		Range:                  i.Range,
 		MinRange:               i.MinRange,
+		Flags:                  i.Flags,
 	}
 }
 
@@ -192,6 +196,17 @@ type JSONGameItemTypeUnity struct {
 }
 
 func (i JSONGameItemTypeUnity) GetID() int {
+	return i.Id
+}
+
+// JSONGameCharacteristicUnity is a character characteristic such as AP, MP or range.
+type JSONGameCharacteristicUnity struct {
+	Id      int    `json:"id"`
+	NameId  int    `json:"nameId"`
+	Keyword string `json:"keyword"`
+}
+
+func (i JSONGameCharacteristicUnity) GetID() int {
 	return i.Id
 }
 
@@ -500,6 +515,7 @@ type JSONGameDataUnity struct {
 	Sets                map[int]JSONGameSetUnity
 	ItemTypes           map[int]JSONGameItemTypeUnity
 	effects             map[int]JSONGameEffectUnity
+	characteristics     map[int]JSONGameCharacteristicUnity
 	bonuses             map[int]JSONGameBonusUnity
 	Recipes             map[int]JSONGameRecipeUnity
 	spells              map[int]JSONGameSpellUnity

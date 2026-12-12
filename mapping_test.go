@@ -352,7 +352,7 @@ func TestParseNumSpellNameFormatterItSpecial(t *testing.T) {
 	diceSide := 233
 	value := 0
 	frNumSigned := 0 // unsigned
-	output, _ := NumSpellFormatterUnity(input, "it", TestingData, &TestingLangs, &diceNum, &diceSide, &value, 0, false, false, &frNumSigned, &frNumSigned)
+	output, _ := NumSpellFormatterUnity(input, "it", TestingData, &TestingLangs, &diceNum, &diceSide, &value, 0, false, false, false, &frNumSigned, &frNumSigned)
 
 	if output != "Ottieni: 100 - 233 kama" {
 		t.Errorf("output is not as expected: %s", output)
@@ -373,7 +373,7 @@ func TestParseNumSpellNameFormatterItSpecialSwitch(t *testing.T) {
 	diceSide := 36
 	value := 0
 	frNumSigned := 0
-	output, _ := NumSpellFormatterUnity(input, "it", TestingData, &TestingLangs, &diceNum, &diceSide, &value, 0, false, false, &frNumSigned, &frNumSigned)
+	output, _ := NumSpellFormatterUnity(input, "it", TestingData, &TestingLangs, &diceNum, &diceSide, &value, 0, false, false, false, &frNumSigned, &frNumSigned)
 
 	if output != "36: +100 EP" {
 		t.Errorf("output is not as expected: %s", output)
@@ -394,7 +394,7 @@ func TestParseNumSpellNameFormatterLearnSpellLevel(t *testing.T) {
 	diceSide := 0
 	value := 1746
 	frNumSigned := 0
-	output, _ := NumSpellFormatterUnity(input, "de", TestingData, &TestingLangs, &diceNum, &diceSide, &value, 0, false, false, &frNumSigned, &frNumSigned)
+	output, _ := NumSpellFormatterUnity(input, "de", TestingData, &TestingLangs, &diceNum, &diceSide, &value, 0, false, false, false, &frNumSigned, &frNumSigned)
 
 	if output != "Stufe 1746 des Zauberspruchs erlernen" {
 		t.Errorf("output is not as expected: %s", output)
@@ -407,7 +407,7 @@ func TestParseNumSpellNameFormatterLearnSpellLevel1(t *testing.T) {
 	diceSide := 1
 	value := 0
 	frNumSigned := 0
-	output, _ := NumSpellFormatterUnity(input, "de", TestingData, &TestingLangs, &diceNum, &diceSide, &value, 0, false, false, &frNumSigned, &frNumSigned)
+	output, _ := NumSpellFormatterUnity(input, "de", TestingData, &TestingLangs, &diceNum, &diceSide, &value, 0, false, false, false, &frNumSigned, &frNumSigned)
 
 	if output != "Stufe 1 des Zauberspruchs erlernen" {
 		t.Errorf("output is not as expected: %s", output)
@@ -420,7 +420,7 @@ func TestParseNumSpellNameFormatterDeNormal(t *testing.T) {
 	diceSide := 233
 	value := 0
 	frNumSigned := 0
-	output, _ := NumSpellFormatterUnity(input, "de", TestingData, &TestingLangs, &diceNum, &diceSide, &value, 0, false, false, &frNumSigned, &frNumSigned)
+	output, _ := NumSpellFormatterUnity(input, "de", TestingData, &TestingLangs, &diceNum, &diceSide, &value, 0, false, false, false, &frNumSigned, &frNumSigned)
 
 	if output != "100 bis 233 Kamagewinn" {
 		t.Errorf("output is not as expected: %s", output)
@@ -433,7 +433,7 @@ func TestParseNumSpellNameFormatterMultiValues(t *testing.T) {
 	diceSide := 2
 	value := 0
 	frNumSigned := 0
-	output, _ := NumSpellFormatterUnity(input, "de", TestingData, &TestingLangs, &diceNum, &diceSide, &value, 0, false, false, &frNumSigned, &frNumSigned)
+	output, _ := NumSpellFormatterUnity(input, "de", TestingData, &TestingLangs, &diceNum, &diceSide, &value, 0, false, false, false, &frNumSigned, &frNumSigned)
 
 	if output != "Erfolgschance zwischen 1 und 2%" {
 		t.Errorf("output is not as expected: %s", output)
@@ -444,7 +444,7 @@ func TestParseNumSpellNameFormatterMultiValues(t *testing.T) {
 	diceSide = 2
 	value = 0
 	frNumSigned = 1
-	output, _ = NumSpellFormatterUnity(input, "de", TestingData, &TestingLangs, &diceNum, &diceSide, &value, 0, false, false, &frNumSigned, &frNumSigned)
+	output, _ = NumSpellFormatterUnity(input, "de", TestingData, &TestingLangs, &diceNum, &diceSide, &value, 0, false, false, false, &frNumSigned, &frNumSigned)
 
 	if output != "Erfolgschance zwischen -2 und -1%" {
 		t.Errorf("output is not as expected: %s", output)
@@ -457,7 +457,7 @@ func TestParseNumSpellNameFormatterVitaRange(t *testing.T) {
 	diceSide := 300
 	value := 0
 	frNumSigned := 0
-	output, _ := NumSpellFormatterUnity(input, "de", TestingData, &TestingLangs, &diceNum, &diceSide, &value, 0, false, true, &frNumSigned, &frNumSigned)
+	output, _ := NumSpellFormatterUnity(input, "de", TestingData, &TestingLangs, &diceNum, &diceSide, &value, 0, false, false, true, &frNumSigned, &frNumSigned)
 
 	if output != "0 bis 300 Vitalität" {
 		t.Errorf("output is not as expected: %s", output)
@@ -470,7 +470,7 @@ func TestParseNumSpellNameFormatterSingle(t *testing.T) {
 	diceSide := 0
 	value := 0
 	frNumSigned := 0
-	output, _ := NumSpellFormatterUnity(input, "de", TestingData, &TestingLangs, &diceNum, &diceSide, &value, 0, false, false, &frNumSigned, &frNumSigned)
+	output, _ := NumSpellFormatterUnity(input, "de", TestingData, &TestingLangs, &diceNum, &diceSide, &value, 0, false, false, false, &frNumSigned, &frNumSigned)
 
 	if output != "Austauschbar ab: 1" {
 		t.Errorf("output is not as expected: %s", output)
@@ -483,7 +483,7 @@ func TestParseNumSpellNameFormatterMinMax(t *testing.T) {
 	diceSide := 5
 	value := 6
 	frNumSigned := 0
-	output, _ := NumSpellFormatterUnity(input, "de", TestingData, &TestingLangs, &diceNum, &diceSide, &value, 0, false, false, &frNumSigned, &frNumSigned)
+	output, _ := NumSpellFormatterUnity(input, "de", TestingData, &TestingLangs, &diceNum, &diceSide, &value, 0, false, false, false, &frNumSigned, &frNumSigned)
 	if output != "Verbleib. Anwendungen: 5 / 6" {
 		t.Errorf("output is not as expected: %s", output)
 	}
@@ -495,7 +495,7 @@ func TestParseNumSpellNameFormatterSpellDiceNum(t *testing.T) {
 	diceSide := 0
 	value := 0
 	frNumSigned := 0
-	output, _ := NumSpellFormatterUnity(input, "de", TestingData, &TestingLangs, &diceNum, &diceSide, &value, 0, false, false, &frNumSigned, &frNumSigned)
+	output, _ := NumSpellFormatterUnity(input, "de", TestingData, &TestingLangs, &diceNum, &diceSide, &value, 0, false, false, false, &frNumSigned, &frNumSigned)
 
 	if output != "Zauberwurf: Geisterklaue" {
 		t.Errorf("output is not as expected: %s", output)
@@ -509,7 +509,7 @@ func TestParseNumSpellNameFormatterEffectsRange(t *testing.T) {
 	value := 0
 	frNumSigned := 1
 
-	output, _ := NumSpellFormatterUnity(input, "de", TestingData, &TestingLangs, &diceNum, &diceSide, &value, 0, false, false, &frNumSigned, &frNumSigned)
+	output, _ := NumSpellFormatterUnity(input, "de", TestingData, &TestingLangs, &diceNum, &diceSide, &value, 0, false, false, false, &frNumSigned, &frNumSigned)
 	if diceNum != -50 {
 		t.Errorf("diceNum is not as expected: %d", diceNum)
 	}
@@ -530,7 +530,7 @@ func TestParseNumSpellNameFormatterMissingWhite(t *testing.T) {
 	value := 0
 	frNumSigned := 0
 
-	output, _ := NumSpellFormatterUnity(input, "de", TestingData, &TestingLangs, &diceNum, &diceSide, &value, 0, false, false, &frNumSigned, &frNumSigned)
+	output, _ := NumSpellFormatterUnity(input, "de", TestingData, &TestingLangs, &diceNum, &diceSide, &value, 0, false, false, false, &frNumSigned, &frNumSigned)
 	if output != "1 level" {
 		t.Errorf("output is not as expected: %s", output)
 	}

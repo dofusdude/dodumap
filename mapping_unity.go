@@ -10,6 +10,9 @@ import (
 
 var LanguagesUnity = []string{"fr", "en", "de", "es", "pt"}
 
+// itemFlagEnhanceable is ItemFlags.Enhanceable from the Dofus 3 client (m_flags bit 6).
+const itemFlagEnhanceable = 64
+
 func MapItemsUnity(data *JSONGameDataUnity, langs *map[string]LangDictUnity) []MappedMultilangItemUnity {
 	var filteredItems []JSONGameItemUnity
 
@@ -37,6 +40,7 @@ func MapItemsUnity(data *JSONGameDataUnity, langs *map[string]LangDictUnity) []M
 		mappedItems[idx].Description = make(map[string]string, len(LanguagesUnity))
 		mappedItems[idx].Type.Name = make(map[string]string, len(LanguagesUnity))
 		mappedItems[idx].IconId = item.IconId
+		mappedItems[idx].Enhanceable = item.Flags&itemFlagEnhanceable != 0
 
 		for _, lang := range LanguagesUnity {
 			mappedItems[idx].Name[lang] = (*langs)[lang].Texts[item.NameId]

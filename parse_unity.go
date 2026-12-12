@@ -19,7 +19,7 @@ func ParseRawDataPartUnityMulti[T HasId, A any](fileSource string, dir string, s
 	}
 	fileStr := CleanJSON(string(file))
 
-	pattern := `"rid": (-?\d+)`
+	pattern := `"rid":\s*(-?\d+)`
 	re, err := regexp.Compile(pattern)
 	if err != nil {
 		log.Fatal("Error compiling regex:", err)
@@ -101,7 +101,7 @@ func ParseRawDataPartUnity[T HasId](fileSource string, result chan map[int]T, di
 	}
 	fileStr := CleanJSON(string(file))
 
-	pattern := `"rid": (-?\d+)`
+	pattern := `"rid":\s*(-?\d+)`
 	re, err := regexp.Compile(pattern)
 	if err != nil {
 		log.Fatal("Error compiling regex:", err)
@@ -157,6 +157,7 @@ func ParseRawDataUnity(dir string) *JSONGameDataUnity {
 	itemSetsChan := make(chan map[int]JSONGameSetUnity)
 	itemTypeChan := make(chan map[int]JSONGameItemTypeUnity)
 	itemEffectsChan := make(chan map[int]JSONGameEffectUnity)
+	characteristicsChan := make(chan map[int]JSONGameCharacteristicUnity)
 	itemBonusesChan := make(chan map[int]JSONGameBonusUnity)
 	itemRecipesChang := make(chan map[int]JSONGameRecipeUnity)
 	spellsChan := make(chan map[int]JSONGameSpellUnity)
@@ -252,6 +253,9 @@ func ParseRawDataUnity(dir string) *JSONGameDataUnity {
 		ParseRawDataPartUnity("effects.json", itemEffectsChan, dir)
 	}()
 	go func() {
+		ParseRawDataPartUnity("characteristics.json", characteristicsChan, dir)
+	}()
+	go func() {
 		ParseRawDataPartUnity("titles.json", titlesChan, dir)
 	}()
 	go func() {
@@ -278,6 +282,8 @@ func ParseRawDataUnity(dir string) *JSONGameDataUnity {
 
 	data.effects = <-itemEffectsChan
 	close(itemEffectsChan)
+	data.characteristics = <-characteristicsChan
+	close(characteristicsChan)
 
 	data.ItemTypes = <-itemTypeChan
 	close(itemTypeChan)
@@ -428,7 +434,7 @@ func ParseEffectsUnity(data *JSONGameDataUnity, allEffects [][]*JSONGameItemPoss
 					} else {
 						useDice = true
 					}
-					templatedName, minMaxRemove = NumSpellFormatterUnity(templatedName, lang, data, langs, &diceNum, &diceSide, &value, currentEffect.DescriptionId, numIsSpell, useDice, &frNumSigned, &frSideSigned)
+					templatedName, minMaxRemove = NumSpellFormatterUnity(templatedName, lang, data, langs, &diceNum, &diceSide, &value, currentEffect.DescriptionId, numIsSpell, characteristicNameEffects[currentEffect.Id], useDice, &frNumSigned, &frSideSigned)
 					if templatedName == "" { // found effect that should be discarded for now
 						break
 					}
@@ -552,6 +558,10 @@ func removeUnsupportedExpressionsUnity(node *ConditionTreeNode, langs *map[strin
 
 	return node
 }
+
+// Effects whose #1 parameter is a characteristic ID, shown as the characteristic's
+// name (2897 "#2 #1 max.": e.g. "7 AP max.").
+var characteristicNameEffects = map[int]bool{2897: true}
 
 func ParseConditionUnity(condition string, langs *map[string]LangDictUnity, data *JSONGameDataUnity) *ConditionTreeNodeMapped {
 	if condition == "" || (!strings.Contains(condition, "&") && !strings.Contains(condition, "|") && !strings.Contains(condition, "<") && !strings.Contains(condition, ">")) {
